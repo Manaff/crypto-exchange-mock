@@ -1,0 +1,10 @@
+target/
+target/extent/
+*.class
+*.jar
+*.log
+.idea/
+*.iml
+.DS_Store
+.env
+.failure-history.json

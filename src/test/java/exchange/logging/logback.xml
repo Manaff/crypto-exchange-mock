@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<configuration>
+
+  <statusListener class="ch.qos.logback.core.status.NopStatusListener" />
+
+  <property name="BASE_PATTERN" value="%d{HH:mm:ss.SSS} [%thread] [%-5level] %F:%L - %msg%n%n"/>
+
+  <appender name="DEBUG" class="ch.qos.logback.core.ConsoleAppender">
+    <withJansi>true</withJansi>
+    <filter class="ch.qos.logback.classic.filter.LevelFilter">
+      <level>DEBUG</level>
+      <onMatch>ACCEPT</onMatch>
+      <onMismatch>DENY</onMismatch>
+    </filter>
+    <encoder class="ch.qos.logback.classic.encoder.PatternLayoutEncoder">
+      <pattern>%cyan(${BASE_PATTERN})</pattern>
+    </encoder>
+  </appender>
+
+  <appender name="INFO" class="ch.qos.logback.core.ConsoleAppender">
+    <withJansi>true</withJansi>
+    <filter class="ch.qos.logback.classic.filter.LevelFilter">
+      <level>INFO</level>
+      <onMatch>ACCEPT</onMatch>
+      <onMismatch>DENY</onMismatch>
+    </filter>
+    <encoder class="ch.qos.logback.classic.encoder.PatternLayoutEncoder">
+      <pattern>%magenta(${BASE_PATTERN})</pattern>
+    </encoder>
+  </appender>
+
+  <appender name="WARN" class="ch.qos.logback.core.ConsoleAppender">
+    <withJansi>true</withJansi>
+    <filter class="ch.qos.logback.classic.filter.LevelFilter">
+      <level>WARN</level>
+      <onMatch>ACCEPT</onMatch>
+      <onMismatch>DENY</onMismatch>
+    </filter>
+    <encoder class="ch.qos.logback.classic.encoder.PatternLayoutEncoder">
+      <pattern>%yellow(${BASE_PATTERN})</pattern>
+    </encoder>
+  </appender>
+
+  <appender name="ERROR" class="ch.qos.logback.core.ConsoleAppender">
+    <withJansi>true</withJansi>
+    <target>System.err</target>
+    <filter class="ch.qos.logback.classic.filter.LevelFilter">
+      <level>ERROR</level>
+      <onMatch>ACCEPT</onMatch>
+      <onMismatch>DENY</onMismatch>
+    </filter>
+    <encoder class="ch.qos.logback.classic.encoder.PatternLayoutEncoder">
+      <pattern>%red(${BASE_PATTERN})</pattern>
+    </encoder>
+  </appender>
+
+  <appender name="EXTENT" class="exchange.logging.ExtentLogAppender">
+    <filter class="ch.qos.logback.classic.filter.ThresholdFilter">
+      <level>INFO</level>
+    </filter>
+  </appender>
+
+  <logger name="exchange" level="DEBUG" additivity="false">
+    <appender-ref ref="DEBUG"/>
+    <appender-ref ref="INFO"/>
+    <appender-ref ref="WARN"/>
+    <appender-ref ref="ERROR"/>
+    <appender-ref ref="EXTENT"/>
+  </logger>
+
+  <root level="INFO">
+    <appender-ref ref="INFO"/>
+    <appender-ref ref="WARN"/>
+    <appender-ref ref="ERROR"/>
+  </root>
+
+</configuration>
