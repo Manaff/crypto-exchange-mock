@@ -1,4 +1,4 @@
-> **Note:** This suite contains one deliberately failing test to showcase the failure-history and rerun infrastructure. The other 31 of 32 tests pass.
+> **Note:** This suite contains one deliberately failing test to showcase the failure-history and rerun infrastructure. The other 36 of 37 tests pass.
 
 # Crypto Exchange Mock
 
@@ -58,4 +58,4 @@ REST for synchronous operations (place, cancel, query). WebSocket for asynchrono
 
 ## The deliberate failure
 
-`PlaceOrderTest.invalid_request_handled_correctly[cancel nonexistent expects 200 (known failure)]` expects HTTP 200 where the mock correctly returns 404. It exists to demonstrate the failure-history + rerun machinery end-to-end. Marked with `// INTENTIONAL FAILURE` in source and emits a WARN at runtime. All other 31 tests pass.
+`PlaceOrderTest.invalid_request_handled_correctly[cancel nonexistent expects 200 (known failure)]` expects HTTP 200 where the mock correctly returns 404. It exists to demonstrate the failure-history + rerun machinery end-to-end. Marked with `// INTENTIONAL FAILURE` in source and emits a WARN at runtime. All other 36 tests pass.
